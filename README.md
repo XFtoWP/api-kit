@@ -1,6 +1,6 @@
 # API Kit
 
-A free [XenForo](https://xenforo.com/) add-on that adds endpoints, filters and sorts to the XenForo REST API: list thread prefixes and user groups, find users by group, and sort threads by most replies or most views.
+A free [XenForo](https://xenforo.com/) add-on that adds endpoints, filters and sorts to the XenForo REST API: list thread prefixes and user groups, find users by group, sort threads by most replies or most views, and sort a thread's posts by most liked.
 
 ## Features
 
@@ -11,6 +11,8 @@ A free [XenForo](https://xenforo.com/) add-on that adds endpoints, filters and s
 - **`GET threads/`** gains two sorts for the forum-wide thread list:
   - `most_replies=1`: threads active in the last 30 days by reply count, then everything else by latest activity
   - `most_viewed=1`: threads by view count
+- **`GET threads/{id}/posts`** gains `order=reaction_score`: posts by reaction score, highest first, then in thread order. The sort is for API requests only, so the forum's own thread pages keep their sort options.
+- **`GET /`** gains `api_kit`: the installed `version_id` and the `post_sorts` it adds, so apps can tell which sorts a forum supports before offering them
 
 ## Settings
 
@@ -19,7 +21,7 @@ There are no options. Give an API key the scopes it needs in **Setup → API key
 - **`apikit_thread_prefix:read`** for `thread-prefixes/`
 - **`apikit_user_group:read`** for `user-groups/`
 
-The users filters use XenForo's own `user:read` scope and permissions: the member list must be enabled and visible to the key's user, unless that user can manage users in the admin panel. The thread sorts use `thread:read`.
+The users filters use XenForo's own `user:read` scope and permissions: the member list must be enabled and visible to the key's user, unless that user can manage users in the admin panel. The thread and post sorts use `thread:read`.
 
 ## Prefix colors
 
@@ -31,7 +33,7 @@ The colors are built by a background job when API Kit is installed or upgraded, 
 
 - Endpoints: `Kolakube\APIKit\Api\Controller\ThreadPrefixes` and `UserGroups`
 - Style CSS: `Kolakube\APIKit\Style\Css` compiles a style's LESS templates and reads the values that apply to an element with given classes. `Kolakube\APIKit\Style\Data` is the base for data built from it by the `Kolakube\APIKit\Job\StyleData` job and kept in the simple cache; `Kolakube\APIKit\PrefixColors` is the first.
-- Class extensions: `XF\Api\Controller\Users`, `XF\Api\ControllerPlugin\Thread`, `XF\Entity\ThreadPrefix` and `XF\Entity\UserGroup`
+- Class extensions: `XF\Api\Controller\Index`, `XF\Api\Controller\Users`, `XF\Api\ControllerPlugin\Thread`, `XF\ControllerPlugin\Thread`, `XF\Entity\ThreadPrefix` and `XF\Entity\UserGroup`
 
 ## Requirements
 
